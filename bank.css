@@ -1,0 +1,12 @@
+/* Bento Bank layer (additive) — original styles untouched */
+#top-bal{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--tx2);padding:8px 10px}
+#top-bal b{font-size:.9rem;color:var(--acc)}
+#top-bal b.neg{color:var(--neg)}
+.pbar{height:6px;background:#39332D;border-radius:4px;margin-top:6px;max-width:280px}
+.pbar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.negbanner{border:1px solid #8A4238;background:#2E1D19;border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
+.negbanner .big{font-size:1.7rem;font-weight:800;color:#E58A68}
+.negbanner .nb2{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:.85rem;color:var(--tx2);align-items:center}
+.rew{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.rew:last-child{border-bottom:none}
+.banknote{font-size:.78rem;color:var(--tx3);margin-top:6px}
