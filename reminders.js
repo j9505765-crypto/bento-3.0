@@ -36,7 +36,7 @@ function fire(title,body,key){
   snackbar(title,body,key);
   return true;
 }
-function fireTest(){var shown=deliver('Bento test reminder','This is how your reminders will look.');snackbar('Bento test reminder','This is how your reminders will look.','test');toast(shown?'Test notification sent':'Browser notification unavailable, shown in-app instead','');}
+function fireTest(){var shown=deliver('Bento test reminder','This is how your reminders will look.');snackbar('Bento test reminder','This is how your reminders will look.','test');toast(shown?'Test notification sent':'Browser notification unavailable, shown in-app instead',shown?'pos':'');}
 
 var snackTimer=null;
 function snackbar(title,body,key){
