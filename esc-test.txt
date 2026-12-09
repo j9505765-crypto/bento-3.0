@@ -1,0 +1,3 @@
+line1 q="v" and bs='
+' done
+line2 tab=	 done
