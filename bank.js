@@ -161,7 +161,7 @@ function askRedeem(id){var r=findReward(id);if(!r)return;var b=balance();
 function doRedeem(id){var r=findReward(id);if(!r)return;var slot=Math.floor(Date.now()/5000);
   var t=txnK({type:'spend',amount:-r.cost,description:'Redeemed: '+r.name,date:today()},'spend:'+r.id+':'+slot);
   closeModal();if(!t){toast('Already redeemed just now','neg');return;}
-  toast('Redeemed: '+r.name,'pos');render();}
+  save();toast('Redeemed: '+r.name,'pos');render();}
 function openRewardModal(){modal('<h3>New reward</h3><label for="rw-name">Reward name</label><input id="rw-name" placeholder="e.g. YouTube time"><div class="grid2"><div><label for="rw-cost">Cost in points</label><input id="rw-cost" type="number" min="1" value="50"></div><div><label for="rw-note">Note (optional)</label><input id="rw-note" placeholder="e.g. 60 minutes"></div></div><div class="mrow"><button class="ghost" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveReward()">Add reward</button></div>');}
 function saveReward(){var name=$('#rw-name').value.trim();if(!name){toast('A name is required','neg');return;}
   db.rewards.push({id:uid('rw'),name:name,cost:Math.max(1,parseInt($('#rw-cost').value,10)||50),note:$('#rw-note').value.trim()});
@@ -173,7 +173,7 @@ function askAcct(){var p=db.settings.acct.penalty;
 function doAcct(){var p=db.settings.acct.penalty;
   var t=txnK({type:'penalty',amount:-p,description:'Accountability penalty (self-reported)',date:today()},'acct:'+today());
   closeModal();if(!t){toast('Already recorded today','neg');return;}
-  toast('Recorded honestly. Penalty applied.','neg');render();}
+  save();toast('Recorded honestly. Penalty applied.','neg');render();}
 function bankHTML(){var b=balance(),st=bankStats(),n=db.settings.neg,a=db.settings.acct,neg=b<0;
   var banner='';
   if(neg){
