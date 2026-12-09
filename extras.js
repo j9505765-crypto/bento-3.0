@@ -143,3 +143,4 @@ render();
 setInterval(tickCountdown,1000);
 if(db.settings.notif==='granted')startReminderLoop();
 if(db.ledger.length===0){addTx({type:'opening',amount:0,desc:'Account opened',key:'welcome'});save();render();}}
+boot();
