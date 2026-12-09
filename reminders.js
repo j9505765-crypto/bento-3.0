@@ -71,7 +71,7 @@ function tick(){
       var slots=[];
       offs.forEach(function(m){var f=dl-(parseInt(m,10)||0);if(f>=0)slots.push({k:t.id+'|'+iso+'|b'+m,min:f,label:t.title+' is due at '+fmtTime(t.time)});});
       (cfg.times||[]).forEach(function(x){var f=hm(x.trim());if(f!==null)slots.push({k:t.id+'|'+iso+'|t'+f,min:f,label:t.title});});
-      slots.forEach(function(s2){if(nm>=s2.min&&nm<=s2.min+win&&!fkey(s2.k))fire('Bento reminder',s2.label,s2.k);});
+      slots.forEach(function(s2){if(nm>=s2.min&&nm<=s2.min+win&&!fkey(s2.k)){var lk=t.id+'|'+iso;if(s2.k.indexOf('|b15')>0&&window.reminded&&window.reminded[lk])return;fire('Bento reminder',s2.label,s2.k);try{window.reminded[lk]=true;}catch(e){}}});
     });
   }
   if(S.overdue.on){
@@ -83,7 +83,7 @@ function tick(){
       var past=nm-dl-after;if(past<0)return;
       var n=Math.floor(past/ev)+1;if(n>mx)return;
       var k=t.id+'|'+iso+'|od'+n;
-      if(!fkey(k))fire('Overdue: '+t.title,'Still pending. It was due at '+fmtTime(t.time)+'.',k);
+      if(!fkey(k)){fire('Overdue: '+t.title,'Still pending. It was due at '+fmtTime(t.time)+'.',k);try{window.reminded[t.id+'|'+iso]=true;}catch(e){}}
     });
   }
   if(S.plan.on){var pf=hm(S.plan.time);if(pf!==null&&nm>=pf&&nm<=pf+win&&!fkey('plan|'+iso))fire('Plan your day','Set up and review today\'s targets in Bento.','plan|'+iso);}
@@ -172,6 +172,7 @@ function inject(){
   var ui=document.createElement('div');ui.id='rem-ui';ui.innerHTML=remUIHTML();
   card.appendChild(ui);bindRemUI();
 }
-try{new MutationObserver(function(){try{inject();}catch(e){}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+function fixDayCard(){var view=document.getElementById('view');if(!view)return;var cards=view.querySelectorAll('.card');for(var i=0;i<cards.length;i++){var h=cards[i].querySelector('h2');if(h&&h.textContent==='Day & data'){var card=cards[i],ok=false;card.querySelectorAll('.l').forEach(function(x){if(x.textContent==='Export data')ok=true;});if(ok)return;var n=card.nextSibling;while(n&&n.nodeType===1&&n.classList&&n.classList.contains('setrow')){var nx=n.nextSibling;card.appendChild(n);n=nx;}return;}}}
+try{new MutationObserver(function(){try{inject();fixDayCard();}catch(e){}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 setTimeout(inject,300);
 })();
