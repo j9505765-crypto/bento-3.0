@@ -8,22 +8,30 @@
 </head>
 <body>
 <div class="layout">
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
 <div class="logo">Bento <span>3.0</span></div>
 <div id="sb-nav"></div>
-<div class="sb-balance"><div class="v" id="sb-balance">0</div><div class="l">Total balance</div></div>
+<button class="sb-balance" onclick="go('bank')"><span class="l">Bento Bank</span><span class="v" id="sb-balance">0</span><span class="l sub">View account</span></button>
 <div class="sb-user" id="sb-user"></div>
 </aside>
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
 <div class="mainwrap">
-<div class="topbar"><div class="logo">Bento <span>3.0</span></div><button class="small primary" onclick="openTargetModal()">+ Add</button></div>
+<header class="apphead">
+<button class="iconbtn burger" onclick="toggleDrawer()" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="ah-left"><div class="ah-date" id="ah-date"></div><div class="ah-score" id="ah-score"></div></div>
+<div class="ah-right">
+<button class="pill" onclick="go('bank')" title="Open Point Bank"><span class="pl">Bento Bank</span><b id="pill-amt">0</b><span class="pu">pts</span></button>
+<button class="iconbtn" onclick="go('settings')" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+</div>
+</header>
 <main class="main" id="view"></main>
-<nav class="bottomnav" id="bottomnav"></nav>
 </div>
 </div>
 <div id="modal-root"></div>
 <div class="toast-root" id="toast-root"></div>
-<script src="app1.js"></script>
-<script src="app2.js"></script>
-<script src="app3.js"></script>
+<script src="core.js"></script>
+<script src="views-core.js"></script>
+<script src="bank.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
