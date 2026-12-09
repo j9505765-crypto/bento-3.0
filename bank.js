@@ -1,19 +1,21 @@
 'use strict';
 /* ---- Bento 3.0 bank layer (additive): original UI, layout and data stay untouched ---- */
-if(!db.v2ext){
-  db.v2ext=1;
+if(!db.v2ext||db.v2ext<2){
+  db.v2ext=2;
   db.rewards=db.rewards||[];
   db.rec=db.rec||[];
   db.bank=Object.assign({negSince:null,nextNegAt:null},db.bank||{});
   db.settings.neg=Object.assign({enabled:false,confirmed:false,amount:20,intervalH:24},db.settings.neg||{});
   db.settings.acct=Object.assign({enabled:false,penalty:10000},db.settings.acct||{});
-  if(!db.rewards.length&&!db.ledger.length){
+  if(!db.rewards.length){
     db.rewards=[
       {id:uid('rw'),name:'YouTube time',cost:50,note:'60 minutes'},
       {id:uid('rw'),name:'Movie night',cost:120,note:'2 hours'},
       {id:uid('rw'),name:'Gaming session',cost:80,note:'90 minutes'},
       {id:uid('rw'),name:'One episode',cost:25,note:'45 minutes'}
     ];
+  }
+  if(!db.rec.length){
     db.rec=[
       {id:uid('rc'),name:'Deep study session',unit:'45 min block',target:8,points:200,progress:0,cycle:0},
       {id:uid('rc'),name:'Long walk',unit:'km',target:12,points:150,progress:0,cycle:0},
