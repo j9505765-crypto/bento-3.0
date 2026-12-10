@@ -28,5 +28,12 @@
 <script src="app3.js"></script>
 <script src="bank.js"></script>
 <script src="reminders.js"></script>
+<script>
+(function(){
+function clean(){var b=document.querySelectorAll('button');for(var i=0;i<b.length;i++){var t=(b[i].textContent||'').trim();if(t==='History'||t==='View History'){b[i].parentNode&&b[i].parentNode.removeChild(b[i]);}}}
+try{new MutationObserver(function(){clean();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+document.addEventListener('DOMContentLoaded',clean);
+})();
+</script>
 </body>
 </html>
